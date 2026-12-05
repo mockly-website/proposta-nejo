@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="it" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F9E3D3">
+  <title>NEJO Oristano: componi il tuo poke (bozza Mockly)</title>
+  <meta name="description" content="Bozza non ufficiale preparata da Mockly per NEJO, poke e sushi a Oristano.">
+  <link rel="icon" href="foto/logo.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css?v=7">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Salta al contenuto</a>
+
+  <p class="draft">Bozza non ufficiale preparata da Mockly: non è il sito ufficiale di NEJO.</p>
+
+  <header class="brand">
+    <p class="neon"><span class="neon__top">Nejò</span> <span class="neon__bottom">Pokè</span></p>
+    <p class="brand__info">Poke e sushi<br>Via Cagliari 87<br>Lunedì chiuso</p>
+    <a class="brand__call" href="tel:+393290138823" aria-label="Chiama NEJO, 329 013 8823">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .56 3.5 1 1 0 0 1-.25 1z"/></svg>
+    </a>
+  </header>
+
+  <nav class="tabs" aria-label="Sezioni">
+    <div class="tabs__list" data-tabs>
+      <a class="tab" id="tab-componi" href="#panel-componi" data-tab="componi">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0zM7 11c0-3 2.2-5 5-5s5 2 5 5M12 6V3"/></svg><span>Componi poke</span></a>
+      <a class="tab" id="tab-sushi" href="#panel-sushi" data-tab="sushi">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg><span>Sushi box</span></a>
+      <a class="tab" id="tab-insalate" href="#panel-insalate" data-tab="insalate">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 5-14 15-14 0 10-6 14-15 14zM4 20l9-9"/></svg><span>Insalate</span></a>
+      <a class="tab" id="tab-info" href="#panel-info" data-tab="info">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.8 7-11a7 7 0 0 0-14 0c0 5.2 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Info</span></a>
+    </div>
+  </nav>
+
+  <div class="layout">
+    <main id="main" tabindex="-1">
+
+      <!-- ── Componi il poke ── -->
+      <section class="panel" id="panel-componi" data-panel="componi" aria-labelledby="title-componi">
+        <h1 class="panel__title" id="title-componi">Componi il tuo poke</h1>
+
+        <noscript>
+          <div class="card">
+            <p>Per comporre il poke sul sito serve JavaScript. Puoi ordinare scrivendo direttamente a NEJO.</p>
+            <p><a class="btn btn--wa" href="https://wa.me/393290138823">Scrivi su WhatsApp</a></p>
+          </div>
+        </noscript>
+
+        <div class="builder" data-builder>
+          <div class="stage" data-stage>
+            <p class="stage__info"><span data-draft-label></span><strong data-draft-price></strong></p>
+            <div class="bowl" data-bowl role="img" aria-label="La tua ciotola, ancora vuota">
+              <svg class="bowl__shell" viewBox="0 0 300 250" aria-hidden="true">
+                <defs>
+                  <linearGradient id="wall" x1="0" x2="1">
+                    <stop offset="0" stop-color="#B9C2C4"/><stop offset=".28" stop-color="#F7F8F6"/><stop offset=".62" stop-color="#FFFFFF"/><stop offset="1" stop-color="#A9B3B6"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="150" cy="224" rx="112" ry="22" fill="#000" opacity=".28"/>
+                <path d="M6 106 C8 176 66 232 150 232 S292 176 294 106 Z" fill="url(#wall)"/>
+                <ellipse cx="150" cy="106" rx="144" ry="101" fill="#fff"/>
+                <ellipse cx="150" cy="108" rx="131" ry="91" fill="#D9D5CC"/>
+              </svg>
+              <div class="bowl__top"><svg class="bowl__food" data-food viewBox="22 22 256 256" aria-hidden="true">
+                <defs><clipPath id="bowl-clip"><circle cx="150" cy="150" r="126"/></clipPath></defs>
+                <circle cx="150" cy="150" r="126" fill="#ECE8DF"/>
+                <g clip-path="url(#bowl-clip)">
+                  <g data-layer="base"></g>
+                  <g data-layer="food"></g>
+                  <g data-layer="sauce"></g>
+                  <g data-layer="topping"></g>
+                </g>
+              </svg></div>
+              <svg class="bowl__lip" viewBox="0 0 300 250" aria-hidden="true">
+                <defs>
+                  <radialGradient id="depth"><stop offset=".74" stop-color="#1A0E05" stop-opacity="0"/><stop offset="1" stop-color="#1A0E05" stop-opacity=".34"/></radialGradient>
+                </defs>
+                <ellipse cx="150" cy="108" rx="131" ry="91" fill="url(#depth)"/>
+                <ellipse cx="150" cy="106" rx="137.5" ry="96" fill="none" stroke="#fff" stroke-width="12"/>
+                <path d="M22 140 C46 178 94 198 150 198 S254 178 278 140" fill="none" stroke="#DDE2E1" stroke-width="2"/>
+              </svg>
+              <p class="bowl__empty" data-empty aria-hidden="true">La tua ciotola</p>
+            </div>
+            <button type="button" class="stage__spin" data-spin hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path data-spin-icon d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
+              <span class="vh" data-spin-label>Ferma la rotazione</span>
+            </button>
+          </div>
+
+          <div class="builder__main">
+            <div data-start></div>
+            <ol class="rail" data-rail aria-label="Passi della composizione"></ol>
+            <div class="step" data-step></div>
+            <div class="step-nav">
+              <button type="button" class="btn btn--ghost" data-prev>Indietro</button>
+              <button type="button" class="btn btn--primary" data-next>Avanti</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="specials" aria-labelledby="title-specials">
+          <h2 id="title-specials">Oppure uno già pensato da NEJO</h2>
+          <div class="photos photos--bowls">
+            <img src="foto/poke-mango.webp" width="640" height="640" loading="lazy" alt="Poke di NEJO con salmone, mango, avocado, edamame, wakame e sesamo">
+            <img src="foto/poke-avocado.webp" width="640" height="640" loading="lazy" alt="Poke di NEJO con salmone, avocado, cetrioli, mais, wakame e sesamo">
+          </div>
+          <ul class="menu-list">
+            <li class="item">
+              <div class="item__head"><h3>Nejo Poke</h3><span class="price-tag">11,50 €</span></div>
+              <p>Riso bianco, salmone crudo, carote, edamame, avocado, wakame, mango, teriyaki, salsa di soia, Philadelphia, sesamo bianco, kataifi</p>
+              <button type="button" class="btn btn--add" data-add="Nejo Poke" data-price="1150">Aggiungi <span class="vh">Nejo Poke</span></button>
+            </li>
+            <li class="item">
+              <div class="item__head"><h3>Happy Poke</h3><span class="price-tag">11,00 €</span></div>
+              <p>Riso bianco, gamberi in tempura, cetrioli, pomodori, daikon fresco, insalata, teriyaki, maionese, salsa di soia, sesamo, cipolla fritta, kataifi</p>
+              <button type="button" class="btn btn--add" data-add="Happy Poke" data-price="1100">Aggiungi <span class="vh">Happy Poke</span></button>
+            </li>
+            <li class="item">
+              <div class="item__head"><h3>Happy Vegan</h3><span class="price-tag">10,50 €</span></div>
+              <p>Riso bianco, tofu, carote, olive nere, pomodorini, edamame, wakame, teriyaki, salsa di soia, agropiccante, cipolla fritta, sesamo</p>
+              <button type="button" class="btn btn--add" data-add="Happy Vegan" data-price="1050">Aggiungi <span class="vh">Happy Vegan</span></button>
+            </li>
+            <li class="item">
+              <div class="item__head"><h3>Fish Party</h3><span class="price-tag">13,50 €</span></div>
+              <p>Riso mix, tonno crudo, salmone crudo, avocado, edamame, mais, wakame, teriyaki, salsa di soia, maionese, alga nori, cipolla fritta, sesamo bianco</p>
+              <button type="button" class="btn btn--add" data-add="Fish Party" data-price="1350">Aggiungi <span class="vh">Fish Party</span></button>
+            </li>
+            <li class="item">
+              <div class="item__head"><h3>Enjoy Poke</h3><span class="price-tag">13,00 €</span></div>
+              <p>Riso bianco, gambero cotto, salmone cotto, cavolo rosso, carote, pomodorini, mozzarelline, maionese, salsa di soia, olio d’oliva, cipolla fritta, sesamo</p>
+              <button type="button" class="btn btn--add" data-add="Enjoy Poke" data-price="1300">Aggiungi <span class="vh">Enjoy Poke</span></button>
+            </li>
+            <li class="item">
+              <div class="item__head"><h3>Green Poke</h3><span class="price-tag">10,00 €</span></div>
+              <p>Riso bianco, tofu, mais, insalata, mozzarelline, uovo sodo, salsa di soia, maionese, teriyaki, sesamo, kataifi</p>
+              <button type="button" class="btn btn--add" data-add="Green Poke" data-price="1000">Aggiungi <span class="vh">Green Poke</span></button>
+            </li>
+          </ul>
+        </section>
+
+        <p class="note">Per allergie o intolleranze rivolgiti al personale. Tutti i piatti potrebbero presentare tracce di sesamo o soia.</p>
+        <p class="note">Fonte: «Crea la tua bowl», pubblicato da NEJO a gennaio 2025; poke già composti dal menu di maggio 2023.</p>
+      </section>
+
+      <!-- ── Sushi box ── -->
+      <section class="panel" id="panel-sushi" data-panel="sushi" aria-labelledby="title-sushi">
+        <h2 class="panel__title" id="title-sushi">Sushi box</h2>
+        <ul class="boxes">
+          <li class="box">
+            <div class="box__art" data-box="20" aria-hidden="true"></div>
+            <div class="box__head"><h3>Box 20 pezzi</h3><span class="price-tag">20,00 €</span></div>
+            <ul class="pieces">
+              <li><b>6</b> nigiri misti</li>
+              <li><b>6</b> hosomaki salmone</li>
+              <li><b>8</b> uramaki ebiten</li>
+            </ul>
+            <div class="box__order" data-order="Box sushi 20 pezzi">
+              <button type="button" class="btn btn--primary btn--block" data-add="Box sushi 20 pezzi" data-price="2000" data-order-add>Aggiungi <span class="vh">box 20 pezzi</span></button>
+              <div class="box__qty" data-order-qty hidden>
+                <button type="button" class="round" data-order-less aria-label="Togli un box da 20 pezzi">−</button>
+                <p><b data-order-n></b> nell’ordine</p>
+                <button type="button" class="round" data-add="Box sushi 20 pezzi" data-price="2000" data-order-more aria-label="Aggiungi un altro box da 20 pezzi">+</button>
+              </div>
+            </div>
+          </li>
+          <li class="box">
+            <div class="box__art" data-box="32" aria-hidden="true"></div>
+            <div class="box__head"><h3>Box 32 pezzi</h3><span class="price-tag">30,00 €</span></div>
+            <ul class="pieces">
+              <li><b>8</b> uramaki ebiten</li>
+              <li><b>8</b> uramaki salmone</li>
+              <li><b>6</b> hosomaki</li>
+              <li><b>4</b> sashimi misto</li>
+              <li><b>6</b> nigiri misti</li>
+            </ul>
+            <div class="box__order" data-order="Box sushi 32 pezzi">
+              <button type="button" class="btn btn--primary btn--block" data-add="Box sushi 32 pezzi" data-price="3000" data-order-add>Aggiungi <span class="vh">box 32 pezzi</span></button>
+              <div class="box__qty" data-order-qty hidden>
+                <button type="button" class="round" data-order-less aria-label="Togli un box da 32 pezzi">−</button>
+                <p><b data-order-n></b> nell’ordine</p>
+                <button type="button" class="round" data-add="Box sushi 32 pezzi" data-price="3000" data-order-more aria-label="Aggiungi un altro box da 32 pezzi">+</button>
+              </div>
+            </div>
+          </li>
+          <li class="box">
+            <div class="box__art" data-box="56" aria-hidden="true"></div>
+            <div class="box__head"><h3>Box 56 pezzi</h3><span class="price-tag">50,00 €</span></div>
+            <ul class="pieces">
+              <li><b>8</b> uramaki Tiger roll</li>
+              <li><b>8</b> uramaki salmone</li>
+              <li><b>12</b> hosomaki misti</li>
+              <li><b>9</b> nigiri misti</li>
+              <li><b>9</b> sashimi misto</li>
+              <li><b>8</b> uramaki tonno cotto</li>
+              <li><b>1</b> wakame</li>
+              <li><b>1</b> tartare</li>
+            </ul>
+            <div class="box__order" data-order="Box sushi 56 pezzi">
+              <button type="button" class="btn btn--primary btn--block" data-add="Box sushi 56 pezzi" data-price="5000" data-order-add>Aggiungi <span class="vh">box 56 pezzi</span></button>
+              <div class="box__qty" data-order-qty hidden>
+                <button type="button" class="round" data-order-less aria-label="Togli un box da 56 pezzi">−</button>
+                <p><b data-order-n></b> nell’ordine</p>
+                <button type="button" class="round" data-add="Box sushi 56 pezzi" data-price="5000" data-order-more aria-label="Aggiungi un altro box da 56 pezzi">+</button>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <div class="photos photos--box">
+          <img src="foto/box-sushi.webp" width="900" height="900" loading="lazy" alt="Un box di NEJO con nigiri, uramaki, hosomaki, gunkan e wakame">
+        </div>
+        <p class="note">I disegni sono indicativi. Composizione e prezzi dal menu pubblicato da NEJO a maggio 2023. Per allergie o intolleranze rivolgiti al personale.</p>
+        <p><a class="btn btn--ghost" href="https://wa.me/393290138823?text=Ciao%20NEJO!%20Mi%20mandate%20il%20men%C3%B9%20del%20sushi%3F" target="_blank" rel="noopener">Chiedi tutto il menu sushi</a></p>
+      </section>
+
+      <!-- ── Insalate ── -->
+      <section class="panel" id="panel-insalate" data-panel="insalate" aria-labelledby="title-insalate">
+        <h2 class="panel__title" id="title-insalate">Insalate</h2>
+        <div class="card">
+          <h3>Chiedi il menu delle insalate</h3>
+          <p>Scrivi a NEJO: ti dicono quali insalate ci sono.</p>
+          <p><a class="btn btn--wa" href="https://wa.me/393290138823?text=Ciao%20NEJO!%20Mi%20mandate%20il%20men%C3%B9%20delle%20insalate%3F" target="_blank" rel="noopener">Chiedi il menu</a></p>
+        </div>
+        <div class="card card--yellow">
+          <h3>La preferisci fatta da te?</h3>
+          <p>Nel «Crea la tua bowl» puoi usare l’insalata come base, al posto del riso o a metà.</p>
+          <p><button type="button" class="btn btn--primary" data-salad>Componi con l’insalata</button></p>
+        </div>
+      </section>
+
+      <!-- ── Info ── -->
+      <section class="panel" id="panel-info" data-panel="info" aria-labelledby="title-info">
+        <h2 class="panel__title" id="title-info">Dove e quando</h2>
+        <div class="photos photos--place">
+          <img src="foto/insegna.webp" width="900" height="584" loading="lazy" alt="L’insegna al neon «Nejò Pokè» nel locale">
+          <img src="foto/sala.webp" width="660" height="635" loading="lazy" alt="La sala con i tavolini, le piante appese e la vetrina sulla strada">
+          <img src="foto/banco.webp" width="760" height="760" loading="lazy" alt="Le vaschette degli ingredienti: cavolo rosso, tonno, edamame, salmone, mais">
+        </div>
+        <div class="info-grid">
+          <div class="card">
+            <h3>Dove siamo</h3>
+            <p>Via Cagliari 87<br>09170 Oristano</p>
+            <p><a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=NEJO+Via+Cagliari+87+Oristano" target="_blank" rel="noopener">Apri la mappa</a></p>
+          </div>
+          <div class="card">
+            <h3>Quando</h3>
+            <p><strong>Lunedì chiuso.</strong></p>
+            <p>Per gli orari e le chiusure per ferie scrivi su WhatsApp.</p>
+          </div>
+          <div class="card">
+            <h3>Contatti</h3>
+            <ul class="links">
+              <li><a href="https://wa.me/393290138823" target="_blank" rel="noopener">WhatsApp 329 013 8823</a></li>
+              <li><a href="tel:+393290138823">Telefono 329 013 8823</a></li>
+              <li><a href="mailto:nejooristano@gmail.com">nejooristano@gmail.com</a></li>
+              <li><a href="https://www.instagram.com/nejo_oristano/" target="_blank" rel="noopener">Instagram</a></li>
+              <li><a href="https://www.facebook.com/nejooristano/" target="_blank" rel="noopener">Facebook</a></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Allergie e materie prime</h3>
+            <p>Se hai allergie o intolleranze chiedi al personale. Tutti i piatti potrebbero presentare tracce di sesamo o soia; vini e bevande possono contenere solfiti.</p>
+            <p>Il pesce viene abbattuto sul posto a −22&nbsp;°C secondo le norme HACCP. Alcuni ingredienti possono essere congelati o surgelati all’origine.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="side" aria-label="Il tuo ordine" data-side></aside>
+  </div>
+
+  <footer class="foot">
+    <p>Logo e foto vengono dai profili di NEJO e servono solo per questa bozza.</p>
+    <p>Bozza non ufficiale per NEJO, preparata da <a href="https://mockly.it">mockly.it</a></p>
+  </footer>
+
+  <!-- Barra fissa (telefono e tablet) -->
+  <div class="bar" data-bar>
+    <button type="button" class="btn btn--ghost bar__prev" data-prev aria-label="Passo precedente">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button type="button" class="btn btn--primary bar__next" data-next>Avanti</button>
+    <button type="button" class="bar__cart" data-open-sheet>
+      <span class="bar__long" data-bar-count>Il tuo ordine è vuoto</span>
+      <span class="bar__short">Ordine<b class="vh">, </b></span>
+      <strong data-bar-total></strong>
+    </button>
+    <button type="button" class="btn btn--wa bar__wa" data-open-sheet>Ordina</button>
+  </div>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="cart-title">
+    <button type="button" class="sheet__close" data-close-sheet>Chiudi</button>
+    <div data-sheet-slot></div>
+  </dialog>
+
+  <!-- Ordine: vive nella colonna a fianco (computer) o nel pannello (telefono) -->
+  <div class="cart" data-cart hidden>
+    <h2 class="cart__title" id="cart-title">Il tuo ordine</h2>
+    <div class="cart__pending" data-pending hidden>
+      <p data-pending-text></p>
+      <button type="button" class="btn btn--primary" data-add-draft>Aggiungilo</button>
+    </div>
+    <p class="cart__undo" data-undo hidden><span data-undo-text></span> <button type="button" class="link-btn" data-undo-btn>Rimettilo</button></p>
+    <p class="cart__empty" data-cart-empty>Non c’è ancora niente. Componi un poke o aggiungi un box.</p>
+    <ul class="cart__list" data-cart-list></ul>
+    <p class="cart__total" data-cart-total-row hidden>Totale indicativo <strong data-cart-total></strong></p>
+    <form class="cart__form" data-form novalidate>
+      <label for="f-name">Il tuo nome</label>
+      <input id="f-name" name="name" type="text" autocomplete="given-name" maxlength="40">
+      <fieldset class="when">
+        <legend>Quando passi?</legend>
+        <div>
+          <label for="f-day">Giorno</label>
+          <select id="f-day" name="day"></select>
+        </div>
+        <div>
+          <label for="f-time">Orario</label>
+          <input id="f-time" name="time" type="time" step="900" aria-describedby="when-help">
+        </div>
+        <p id="when-help">Lunedì chiuso. L’orario vale quando NEJO te lo conferma.</p>
+        <p class="when__error" data-past hidden>Questo orario è già passato: scegline un altro.</p>
+      </fieldset>
+      <label for="f-note">Allergie o richieste <span>(facoltativo)</span></label>
+      <textarea id="f-note" name="note" rows="2" maxlength="300"></textarea>
+      <p class="cart__monday" data-monday hidden>Oggi è lunedì: NEJO è chiuso.</p>
+      <a class="btn btn--wa btn--block" data-send target="_blank" rel="noopener">Invia l’ordine su WhatsApp</a>
+      <p class="cart__hint" data-send-hint>Si apre WhatsApp con il messaggio già scritto: lo invii tu. L’ordine vale quando NEJO ti risponde.</p>
+      <details class="cart__preview">
+        <summary>Leggi il messaggio</summary>
+        <pre data-preview></pre>
+      </details>
+    </form>
+  </div>
+
+  <p class="vh" role="status" aria-live="polite" data-live></p>
+  <div class="toast" data-toast hidden></div>
+
+  <script src="app.js?v=7"></script>
+</body>
+</html>
