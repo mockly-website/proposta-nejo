@@ -8,7 +8,7 @@
   <title>NEJO Oristano: componi il tuo poke (bozza Mockly)</title>
   <meta name="description" content="Bozza non ufficiale preparata da Mockly per NEJO, poke e sushi a Oristano.">
   <link rel="icon" href="foto/logo.webp" type="image/webp">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 <body>
@@ -280,16 +280,22 @@
 
   <!-- Barra fissa (telefono e tablet) -->
   <div class="bar" data-bar>
-    <button type="button" class="btn btn--ghost bar__prev" data-prev aria-label="Passo precedente">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <button type="button" class="bar__prev" data-prev aria-label="Passo precedente">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
     </button>
-    <button type="button" class="btn btn--primary bar__next" data-next>Avanti</button>
-    <button type="button" class="bar__cart" data-open-sheet>
-      <span class="bar__long" data-bar-count>Il tuo ordine è vuoto</span>
-      <span class="bar__short">Ordine<b class="vh">, </b></span>
-      <strong data-bar-total></strong>
+    <button type="button" class="bar__next" data-next>Avanti</button>
+    <button type="button" class="bar__cart" data-open-sheet aria-label="Il tuo ordine è vuoto">
+      <span class="bar__bag" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.200zM9 8V6.500a3 3 0 0 1 6 0V8"/></svg>
+        <b data-bar-n hidden></b>
+      </span>
+      <span class="bar__text" aria-hidden="true">
+        <span class="bar__long" data-bar-count>Ordine vuoto</span>
+        <span class="bar__short">Ordine</span>
+        <strong data-bar-total></strong>
+      </span>
     </button>
-    <button type="button" class="btn btn--wa bar__wa" data-open-sheet>Ordina</button>
+    <button type="button" class="bar__wa" data-open-sheet>Ordina</button>
   </div>
 
   <dialog class="sheet" id="sheet" aria-labelledby="cart-title">
@@ -339,6 +345,6 @@
   <p class="vh" role="status" aria-live="polite" data-live></p>
   <div class="toast" data-toast hidden></div>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

@@ -806,8 +806,12 @@
     form.hidden = !n;
     $('[data-cart-total-row]').hidden = !n;
     $('[data-cart-total]').textContent = euro(cartTotal());
-    $('[data-bar-count]').textContent = n ? `Il tuo ordine: ${n} ${n > 1 ? 'articoli' : 'articolo'}` : 'Il tuo ordine è vuoto';
+    const articles = `${n} ${n > 1 ? 'articoli' : 'articolo'}`;
+    $('[data-bar-count]').textContent = n ? articles : 'Ordine vuoto';
     $('[data-bar-total]').textContent = n ? euro(cartTotal()) : '';
+    $('[data-bar-n]').textContent = n;
+    $('[data-bar-n]').hidden = !n;
+    $('.bar__cart').setAttribute('aria-label', n ? `Il tuo ordine: ${articles}, totale ${euro(cartTotal())}` : 'Il tuo ordine è vuoto');
     $('[data-pending]').hidden = !pending;
     $('[data-pending-text]').textContent = `Hai un poke in composizione${draft.format ? ` (${FORMATS[draft.format].name}, ${euro(pokePrice(draft))})` : ''}, non ancora nell’ordine.`;
     $('[data-add-draft]').textContent = complete(draft) ? 'Aggiungilo' : 'Finisci di comporlo';
