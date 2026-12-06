@@ -85,7 +85,7 @@
   let step = 0;
   let editing = null;   // id della riga che si sta modificando
   let added = false;    // schermata «aggiunto»
-  let tab = 'componi';
+  let onScreen = true;  // la ciotola gira solo quando si vede
 
   try {
     const saved = JSON.parse(localStorage.getItem(STORE));
@@ -364,7 +364,7 @@
   }
   function spin() {
     const full = drawn.size > 0;
-    const go = full && !stopped && !calm.matches && tab === 'componi';
+    const go = full && !stopped && !calm.matches && onScreen;
     spinBtn.hidden = !full || calm.matches;
     if (go && !frame) { last = performance.now(); frame = requestAnimationFrame(turn); }
     if (!go && frame) { cancelAnimationFrame(frame); frame = 0; speed = 0; }
@@ -498,7 +498,7 @@
       b.textContent = nextLabel;
       b.disabled = !added && ((step === 0 && !draft.format) || (step === 1 && !draft.base));
     });
-    $$('[data-prev]').forEach(b => { b.disabled = step === 0 || Boolean(added); });
+    $$('[data-prev]').forEach(b => { b.disabled = Boolean(added) || step === 0; });
 
     document.body.classList.toggle('is-added', Boolean(added));
     renderRail();
@@ -515,13 +515,11 @@
     if (focus) reveal();
   }
   function reveal() {
-    const h = $('h2', stepBox);
-    h?.focus({ preventScroll: true });
-    const start = $('[data-start]').getBoundingClientRect().top;
-    const stage = $('[data-stage]');
-    const under = window.matchMedia('(min-width: 75em)').matches ? 0 : stage.offsetHeight;
-    const offset = $('.tabs').offsetHeight + under;
-    if (start < offset - 2 || start > window.innerHeight * .6) window.scrollTo({ top: window.scrollY + start - offset });
+    $('h2', stepBox)?.focus({ preventScroll: true });
+    const top = stepBox.getBoundingClientRect().top;
+    const under = window.matchMedia('(min-width: 64em)').matches ? 0 : $('[data-stage]').offsetHeight;
+    const offset = $('.top').offsetHeight + under;
+    if (top < offset - 2 || top > window.innerHeight * .65) window.scrollTo({ top: window.scrollY + top - offset - 8 });
   }
 
   function change(g, name, delta) {
@@ -536,7 +534,7 @@
   }
 
   function addDraft() {
-    if (!complete(draft)) { closeSheet(); setTab('componi'); goTo(draft.format ? 1 : 0); return; }
+    if (!complete(draft)) { closeSheet(); goTo(draft.format ? 1 : 0); return; }
     const copy = JSON.parse(JSON.stringify(draft));
     const line = editing && cart.find(l => l.id === editing);
     if (line) line.draft = copy;
@@ -581,7 +579,7 @@
     const b = e.target.closest('[data-go]');
     if (b) goTo(Number(b.dataset.go));
   });
-  $$('[data-prev]').forEach(b => b.addEventListener('click', () => goTo(step - 1)));
+  $$('[data-prev]').forEach(b => b.addEventListener('click', () => { if (step > 0) goTo(step - 1); }));
   $$('[data-next]').forEach(b => b.addEventListener('click', () => {
     if (added) return openSheet();
     if (step === STEPS.length - 1) {
@@ -670,21 +668,14 @@
   const form = $('[data-form]');
   const send = $('[data-send]');
   const sheet = $('#sheet');
-  const wide = window.matchMedia('(min-width: 64em)');
 
   function place() {
-    if (wide.matches) { closeSheet(); $('[data-side]').appendChild(cartEl); }
-    else $('[data-sheet-slot]').appendChild(cartEl);
+    $('[data-sheet-slot]').appendChild(cartEl);
     cartEl.hidden = false;
   }
   function openSheet() {
     fillDays();
     updateSend();
-    if (wide.matches) {
-      $('[data-side]').scrollTop = 0;
-      $('#f-name').focus();
-      return;
-    }
     if (!sheet.open) sheet.showModal();
     sheet.scrollTop = 0;
     document.documentElement.style.overflow = 'hidden';
@@ -692,7 +683,6 @@
   function closeSheet() { if (sheet.open) sheet.close(); }
   sheet.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
   sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
-  wide.addEventListener('change', place);
 
   /* ───────── Quando passi: i prossimi giorni, senza il lunedì ───────── */
   const daySelect = $('#f-day');
@@ -807,11 +797,10 @@
     $('[data-cart-total-row]').hidden = !n;
     $('[data-cart-total]').textContent = euro(cartTotal());
     const articles = `${n} ${n > 1 ? 'articoli' : 'articolo'}`;
-    $('[data-bar-count]').textContent = n ? articles : 'Ordine vuoto';
-    $('[data-bar-total]').textContent = n ? euro(cartTotal()) : '';
     $('[data-bar-n]').textContent = n;
-    $('[data-bar-n]').hidden = !n;
-    $('.bar__cart').setAttribute('aria-label', n ? `Il tuo ordine: ${articles}, totale ${euro(cartTotal())}` : 'Il tuo ordine è vuoto');
+    $('[data-bar-total]').textContent = n ? euro(cartTotal()) : '';
+    $('.top__order').setAttribute('aria-label', n ? `Il tuo ordine: ${articles}, totale ${euro(cartTotal())}` : 'Il tuo ordine è vuoto');
+    $('.top__order').classList.toggle('has-items', n > 0);
     $('[data-pending]').hidden = !pending;
     $('[data-pending-text]').textContent = `Hai un poke in composizione${draft.format ? ` (${FORMATS[draft.format].name}, ${euro(pokePrice(draft))})` : ''}, non ancora nell’ordine.`;
     $('[data-add-draft]').textContent = complete(draft) ? 'Aggiungilo' : 'Finisci di comporlo';
@@ -836,7 +825,6 @@
       draft = JSON.parse(JSON.stringify(line.draft));
       editing = id;
       closeSheet();
-      setTab('componi');
       goTo(STEPS.length - 1);
       return;
     }
@@ -877,7 +865,6 @@
   $('[data-add-draft]').addEventListener('click', () => {
     addDraft();
     if (!added) return;
-    setTab('componi');
     $('#f-name').focus({ preventScroll: true });
   });
   form.addEventListener('input', updateSend);
@@ -908,66 +895,40 @@
 
   $('[data-salad]').addEventListener('click', () => {
     draft.base = 'Insalata';
-    setTab('componi');
     goTo(draft.format ? 1 : 0);
     say(draft.format ? 'Base: insalata' : 'Base: insalata. Ora scegli il formato', true);
   });
 
-  /* ───────── Schede ───────── */
-  const tabs = $$('[data-tab]');
-  $('[data-tabs]').setAttribute('role', 'tablist');
-  tabs.forEach(a => {
-    a.setAttribute('role', 'tab');
-    a.setAttribute('aria-controls', 'panel-' + a.dataset.tab);
-  });
-  $$('[data-panel]').forEach(p => {
-    p.setAttribute('role', 'tabpanel');
-    p.setAttribute('aria-labelledby', 'tab-' + p.dataset.panel);
-    p.setAttribute('tabindex', '-1');
-  });
-
-  function setTab(name, scroll = true) {
-    if (!tabs.some(t => t.dataset.tab === name)) name = 'componi';
-    tab = name;
-    tabs.forEach(a => {
-      const on = a.dataset.tab === name;
-      a.setAttribute('aria-selected', on);
-      a.tabIndex = on ? 0 : -1;
-    });
-    $$('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== name; });
-    document.body.classList.toggle('is-composing', name === 'componi');
-    history.replaceState(null, '', name === 'componi' ? location.pathname + location.search : '#panel-' + name);
-    const nav = $('.tabs');
-    if (scroll && window.scrollY > nav.offsetTop) window.scrollTo({ top: nav.offsetTop, behavior: 'instant' });
-    if (name === 'componi') renderRail();
-    spin();
+  /* ───────── Pagina: voce attiva nel menu e ciotola che gira solo quando si vede ───────── */
+  const setTab = () => {};
+  const links = $$('[data-nav]');
+  if ('IntersectionObserver' in window) {
+    const seen = new Map();
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(en => seen.set(en.target.id, en.intersectionRatio));
+      const top = [...seen].sort((a, b) => b[1] - a[1])[0];
+      links.forEach(a => {
+        const on = top && top[1] > 0 && a.getAttribute('href') === '#' + top[0];
+        if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-30% 0px -30% 0px', threshold: [0, .1, .3, .6, 1] });
+    $$('main > section[id]').forEach(sec => spy.observe(sec));
+    new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; spin(); }).observe($('[data-builder]'));
   }
-  $('[data-tabs]').addEventListener('click', e => {
-    const a = e.target.closest('[data-tab]');
-    if (!a) return;
-    e.preventDefault();
-    setTab(a.dataset.tab);
-  });
-  $('[data-tabs]').addEventListener('keydown', e => {
-    const i = tabs.indexOf(document.activeElement);
-    if (i < 0) return;
-    let j = null;
-    if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
-    if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
-    if (e.key === 'Home') j = 0;
-    if (e.key === 'End') j = tabs.length - 1;
-    if (e.key === ' ') j = i;
-    if (j === null) return;
-    e.preventDefault();
-    setTab(tabs[j].dataset.tab);
-    tabs[j].focus();
-  });
+
+  /* ───────── Comparsa degli elementi mentre si scorre ───────── */
+  const reveals = $$('[data-reveal]');
+  if ('IntersectionObserver' in window && !calm.matches) {
+    const io = new IntersectionObserver(list => list.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(el => io.observe(el));
+  } else reveals.forEach(el => el.classList.add('is-in'));
 
   /* ───────── Avvio ───────── */
   $('[data-monday]').hidden = new Date().getDay() !== 1;
   fillDays();
   place();
-  setTab(location.hash.replace('#panel-', ''), false);
   // scarta le voci salvate che non esistono più nel menu
   ['protein', 'green', 'sauce', 'topping', 'extra'].forEach(g => Object.keys(draft[g]).forEach(n => { if (!itemOf(g, n)) delete draft[g][n]; }));
   renderStep();
