@@ -518,7 +518,7 @@
     $('h2', stepBox)?.focus({ preventScroll: true });
     const top = stepBox.getBoundingClientRect().top;
     const under = window.matchMedia('(min-width: 64em)').matches ? 0 : $('[data-stage]').offsetHeight;
-    const offset = $('.top').offsetHeight + under;
+    const offset = $('.top').offsetHeight + ($('.order__bar')?.offsetHeight || 0) + under;
     if (top < offset - 2 || top > window.innerHeight * .65) window.scrollTo({ top: window.scrollY + top - offset - 8 });
   }
 
@@ -734,8 +734,8 @@
     });
     out.push('', `Totale indicativo: ${euro(cartTotal())}`);
     const data = new FormData(form);
-    const extra = [['Nome', data.get('name')], ['Passo', whenText()], ['Allergie / richieste', data.get('note')]]
-      .filter(([, v]) => v.trim()).map(([k, v]) => `${k}: ${v.trim()}`);
+    const extra = [['Bibite (prezzo da confermare)', data.get('drinks') || ''], ['Nome', data.get('name')], ['Passo', whenText()], ['Allergie / richieste', data.get('note')]]
+      .filter(([, v]) => v && v.trim()).map(([k, v]) => `${k}: ${v.trim()}`);
     if (extra.length) out.push('', ...extra);
     out.push('', 'Grazie!');
     return out.join('\n');
